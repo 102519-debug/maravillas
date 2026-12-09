@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atlas Interactivo: Las 7 Maravillas del Mundo Moderno</title>
+    <style>
+        :root {
+            --natgeo-yellow: #FFCC00;
+            --bg-dark: #121212;
+            --card-bg: #1E1E1E;
+            --row-alt: #262626;
+            --text-light: #F5F5F5;
+            --text-muted: #CCCCCC;
+            --border-color: #383838;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+        }
+
+        /* Encabezado estilo revista */
+        header {
+            background: linear-gradient(180deg, #000000 0%, #1a1a1a 100%);
+            border-bottom: 5px solid var(--natgeo-yellow);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--natgeo-yellow);
+            color: #000;
+            font-weight: 800;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            padding: 4px 12px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 2.6rem;
+            margin: 10px 0;
+            letter-spacing: 1px;
+            color: #FFFFFF;
+        }
+
+        header p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Contenedor de la Tabla */
+        main {
+            max-width: 1300px;
+            margin: 40px auto;
+            padding: 0 20px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--card-bg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--border-color);
+        }
+
+        thead th {
+            background-color: var(--natgeo-yellow);
+            color: #000000;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            padding: 16px 12px;
+            text-align: center;
+            border: 1px solid #d4aa00;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s ease;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: var(--row-alt);
+        }
+
+        tbody tr:hover {
+            background-color: #302d20;
+        }
+
+        td {
+            padding: 16px 12px;
+            text-align: center;
+            vertical-align: middle;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Columna 1: Maravilla */
+        .wonder-title {
+            font-family: Georgia, serif;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--natgeo-yellow);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .wonder-sub {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Imágenes y GIFs */
+        .media-img {
+            border-radius: 6px;
+            border: 2px solid #444;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+        }
+
+        /* Columna 3: Emoji Bandera Grande */
+        .flag-emoji {
+            font-size: 4.5rem;
+            line-height: 1;
+            display: block;
+            margin-bottom: 6px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+        }
+
+        .country-name {
+            font-weight: bold;
+            font-size: 0.95rem;
+            color: #FFFFFF;
+        }
+
+        /* Columna 5: Dato Histórico */
+        .fact-text {
+            text-align: left;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            max-width: 260px;
+            margin: 0 auto;
+        }
+
+        /* Columna 6: Video y Enlace */
+        iframe {
+            border-radius: 6px;
+            border: 1px solid #444;
+            display: block;
+            margin: 0 auto 10px auto;
+        }
+
+        .btn-link {
+            display: inline-block;
+            background-color: transparent;
+            color: var(--natgeo-yellow);
+            border: 1px solid var(--natgeo-yellow);
+            padding: 6px 14px;
+            font-size: 0.82rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-link:hover {
+            background-color: var(--natgeo-yellow);
+            color: #000000;
+        }
+
+        /* Pie de página */
+        footer {
+            background-color: #000000;
+            border-top: 3px solid var(--natgeo-yellow);
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 50px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        footer strong {
+            color: var(--natgeo-yellow);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="badge">Edición Especial • Atlas Visual</div>
+        <h1>LAS 7 MARAVILLAS DEL MUNDO MODERNO</h1>
+        <p>Un recorrido geográfico e histórico por las obras arquitectónicas más extraordinarias creadas por la humanidad.</p>
+    </header>
+
+    <main>
+        <table>
+            <thead>
+                <tr>
+                    <th>Maravilla y País</th>
+                    <th>Foto de la Maravilla</th>
+                    <th>País / Bandera</th>
+                    <th>Animal o GIF de la Región</th>
+                    <th>Dato Histórico Breve</th>
+                    <th>Video y Enlace</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 1. CHICHÉN ITZÁ -->
+                <tr>
+                    <td>
+                        <span class="wonder-title">Chichén Itzá</span>
+                        <span class="wonder-sub">Yucatán, México</span>
+                    </td>
+                    <td>
+                        <img src="img/maravilla1.jpg" alt="Chichén Itzá" width="150" class="media-img">
+                    </td>
+                    <td>
+                        <span class="flag-emoji" role="img" aria-label="Bandera de México">🇲🇽</span>
+                        <span class="country-name">México</span>
+                    </td>
+                    <td>
+                        <img src="img/gif1.gif" alt="Fauna de Yucatán" width="120" class="media-img">
+                    </td>
+                    <td>
+                        <p class="fact-text">Antigua capital maya fundada alrededor del siglo V d.C.; su pirámide de Kukulkán funciona como un calendario astronómico de piedra.</p>
+                    </td>
+                    <td>
+                        <iframe width="220" height="125" src="https://www.youtube.com/embed/Z1R_pZ2C15M" title="Chichén Itzá" frameborder="0" allowfullscreen></iframe>
+                        <a href="https://www.google.com/maps/place/Chich%C3%A9n+Itz%C3%A1" target="_blank" class="btn-link">Explorar en Maps ↗</a>
+                    </td>
+                </tr>
+
+                <!-- 2. MACHU PICCHU -->
+                <tr>
+                    <td>
+                        <span class="wonder-title">Machu Picchu</span>
+                        <span class="wonder-sub">Cusco, Perú</span>
+                    </td>
+                    <td>
+                        <img src="img/maravilla2.jpg" alt="Machu Picchu" width="150" class="media-img">
+                    </td>
+                    <td>
+                        <span class="flag-emoji" role="img" aria-label="Bandera de Perú">🇵🇪</span>
+                        <span class="country-name">Perú</span>
+                    </td>
+                    <td>
+                        <img src="img/gif2.gif" alt="Fauna de los Andes" width="120" class="media-img">
+                    </td>
+                    <td>
+                        <p class="fact-text">Ciudadela inca construida en el siglo XV a 2,430 metros de altura en los Andes, famosa por sus muros de piedra ensamblados sin mortero.</p>
+                    </td>
+                    <td>
+                        <iframe width="220" height="125" src="https://www.youtube.com/embed/cnMa-Sm9H4k" title="Machu Picchu" frameborder="0" allowfullscreen></iframe>
+                        <a href="https://www.google.com/maps/place/Machu+Picchu" target="_blank" class="btn-link">Explorar en Maps ↗</a>
+                    </td>
+                </tr>
+
+                <!-- 3. CRISTO REDENTOR -->
+                <tr>
+                    <td>
+                        <span class="wonder-title">Cristo Redentor</span>
+                        <span class="wonder-sub">Río de Janeiro, Brasil</span>
+                    </td>
+                    <td>
+                        <img src="img/maravilla3.jpg" alt="Cristo Redentor" width="150" class="media-img">
+                    </td>
+                    <td>
+                        <span class="flag-emoji" role="img" aria-label="Bandera de Brasil">🇧🇷</span>
+                        <span class="country-name">Brasil</span>
+                    </td>
+                    <td>
+                        <img src="img/gif3.gif" alt="Fauna de Brasil" width="120" class="media-img">
+                    </td>
+                    <td>
+                        <p class="fact-text">Inaugurada en 1931 en la cima del cerro Corcovado, esta estatua Art Déco de 30 metros de altura está revestida en piedra esteatita.</p>
+                    </td>
+                    <td>
+                        <iframe width="220" height="125" src="https://www.youtube.com/embed/k_615AauSds" title="Cristo Redentor" frameborder="0" allowfullscreen></iframe>
+                        <a href="https://www.google.com/maps/place/Cristo+Redentor" target="_blank" class="btn-link">Explorar en Maps ↗</a>
+                    </td>
+                </tr>
+
+                <!-- 4. COLISEO ROMANO -->
+                <tr>
+                    <td>
+                        <span class="wonder-title">Coliseo Romano</span>
+                        <span class="wonder-sub">Roma, Italia</span>
+                    </td>
+                    <td>
+                        <img src="img/maravilla4.jpg" alt="Coliseo Romano" width="150" class="media-img">
+                    </td>
+                    <td>
+                        <span class="flag-emoji" role="img" aria-label="Bandera de Italia">🇮🇹</span>
+                        <span class="country-name">Italia</span>
+                    </td>
+                    <td>
+                        <img src="img/gif4.gif" alt="Fauna de Italia" width="120" class="media-img">
+                    </td>
+                    <td>
+                        <p class="fact-text">Anfiteatro del Imperio Romano inaugurado en el año 80 d.C. con capacidad para más de 50,000 espectadores en luchas de gladiadores.</p>
+                    </td>
+                    <td>
+                        <iframe width="220" height="125" src="https://www.youtube.com/embed/eJeF7rvl024" title="Coliseo Romano" frameborder="0" allowfullscreen></iframe>
+                        <a href="https://www.google.com/maps/place/Coliseo+de+Roma" target="_blank" class="btn-link">Explorar en Maps ↗</a>
+                    </td>
+                </tr>
+
+                <!-- 5. LA GRAN MURALLA CHINA -->
+                <tr>
+                    <td>
+                        <span class="wonder-title">Gran Muralla China</span>
+                        <span class="wonder-sub">Norte de China</span>
+                    </td>
+                    <td>
+                        <img src="img/maravilla5.jpg" alt="Gran Muralla China" width="150" class="media-img">
+                    </td>
+                    <td>
+                        <span class="flag-emoji" role="img" aria-label="Bandera de China">🇨🇳</span>
+                        <span class="country-name">China</span>
+                    </td>
+                    <td>
+                        <img src="img/gif5.gif" alt="Fauna de China" width="120" class="media-img">
+                    </td>
+                    <td>
+                        <p class="fact-text">Sistema de fortificaciones construido entre los siglos V a.C. y XVI d.C. para proteger la frontera norte, superando los 21,000 km.</p>
+                    </td>
+                    <td>
+                        <iframe width="220" height="125" src="https://www.youtube.com/embed/23oHqNEqRyo" title="Gran Muralla China" frameborder="0" allowfullscreen></iframe>
+                        <a href="https://www.google.com/maps/place/Gran+Muralla+China" target="_blank" class="btn-link">Explorar en Maps ↗</a>
+                    </td>
+                </tr>
+
+                <!-- 6. PETRA -->
+                <tr>
+                    <td>
+                        <span class="wonder-title">Petra</span>
+                        <span class="wonder-sub">Ma'an, Jordania</span>
+                    </td>
+                    <td>
+                        <img src="img/maravilla6.jpg" alt="Petra" width="150" class="media-img">
+                    </td>
+                    <td>
+                        <span class="flag-emoji" role="img" aria-label="Bandera de Jordania">🇯🇴</span>
+                        <span class="country-name">Jordania</span>
+                    </td>
+                    <td>
+                        <img src="img/gif6.gif" alt="Fauna de Jordania" width="120" class="media-img">
+                    </td>
+                    <td>
+                        <p class="fact-text">Conocida como la "Ciudad Rosa", fue esculpida directamente en acantilados de piedra arenisca por los nabateos alrededor del siglo III a.C.</p>
+                    </td>
+                    <td>
+                        <iframe width="220" height="125" src="https://www.youtube.com/embed/SZ5JjLdzQ1o" title="Petra" frameborder="0" allowfullscreen></iframe>
+                        <a href="https://www.google.com/maps/place/Petra" target="_blank" class="btn-link">Explorar en Maps ↗</a>
+                    </td>
+                </tr>
+
+                <!-- 7. TAJ MAHAL -->
+                <tr>
+                    <td>
+                        <span class="wonder-title">Taj Mahal</span>
+                        <span class="wonder-sub">Agra, India</span>
+                    </td>
+                    <td>
+                        <img src="img/maravilla7.jpg" alt="Taj Mahal" width="150" class="media-img">
+                    </td>
+                    <td>
+                        <span class="flag-emoji" role="img" aria-label="Bandera de India">🇮🇳</span>
+                        <span class="country-name">India</span>
+                    </td>
+                    <td>
+                        <img src="img/gif7.gif" alt="Fauna de India" width="120" class="media-img">
+                    </td>
+                    <td>
+                        <p class="fact-text">Mausoleo de mármol blanco erigido entre 1632 y 1653 por el emperador mogol Shah Jahan en honor a su esposa favorita, Mumtaz Mahal.</p>
+                    </td>
+                    <td>
+                        <iframe width="220" height="125" src="https://www.youtube.com/embed/49HTIoCccDY" title="Taj Mahal" frameborder="0" allowfullscreen></iframe>
+                        <a href="https://www.google.com/maps/place/Taj+Mahal" target="_blank" class="btn-link">Explorar en Maps ↗</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+    <footer>
+        <p>Elaborado por: <strong>Andrea Luna Castillo</strong> | Grupo: <strong>1er semestre</strong> | Fecha: <strong>09/12/2026</strong></p>
+    </footer>
+
+</body>
+</html>
